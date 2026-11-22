@@ -2,7 +2,7 @@
 
 Proyek: `C:\Sistem Informasi\tanicasual`
 Stack: Vue 3, Vite, Tailwind, Vue Router, Axios (frontend) + Laravel/Sanctum (backend)
-Terakhir diperbarui: 17 November 2026 (dicek langsung dari isi folder `frontend/`)
+Terakhir diperbarui: 20 November 2026 (dicek langsung dari isi folder `frontend/` dan `backend/`)
 
 Legenda: `[x]` selesai, `[ ]` belum dikerjakan, `[~]` sebagian / menunggu keputusan
 
@@ -13,8 +13,8 @@ Legenda: `[x]` selesai, `[ ]` belum dikerjakan, `[~]` sebagian / menunggu keputu
 | Tahap | Isi | Status |
 |---|---|---|
 | 0 | Pembacaan desain & penyesuaian rencana | Selesai |
-| 1 | Fondasi frontend | Hampir selesai (sisa cek CORS & seeder) |
-| 2 | Sprint 1: Beranda & Katalog | Hampir selesai (sisa uji & ukur performa) |
+| 1 | Fondasi frontend | Selesai |
+| 2 | Sprint 1: Beranda & Katalog | Selesai (uji lintas browser/perangkat di Tahap 5) |
 | 3 | Sprint 2: Detail, WhatsApp, Shopee, Kontak | Belum (rute masih placeholder) |
 | 4 | Sprint 3: Panel Admin | Belum (rute & guard login ada, halaman placeholder) |
 | 5 | Pengujian & perbaikan | Belum |
@@ -48,7 +48,7 @@ Legenda: `[x]` selesai, `[ ]` belum dikerjakan, `[~]` sebagian / menunggu keputu
 ## Tahap 1: Fondasi Frontend
 
 - [x] Buat project (Vue 3, Vite, Tailwind 4, Vue Router, Axios, font Poppins)
-- [ ] Atur `FRONTEND_URL` di backend untuk CORS (belum dicek)
+- [x] Atur `FRONTEND_URL` di backend untuk CORS (`.env` = `http://localhost:5173`; header `Access-Control-Allow-Origin` terverifikasi). Untuk produksi diganti URL Vercel (Tahap 6)
 - [x] Token warna & font (Poppins) di Tailwind (`style.css`)
 - [x] Layout dasar: `AppNavbar`, `AppFooter`, `App.vue`, responsif, teks bahasa Indonesia
 - [x] Identitas visual: logo & warna toko
@@ -56,19 +56,19 @@ Legenda: `[x]` selesai, `[ ]` belum dikerjakan, `[~]` sebagian / menunggu keputu
 - [x] State kosong / galat / memuat (`StateEmpty`, `StateError`, `StateLoading`, `useMuat.js`)
 - [x] Lapisan API (`lib/api.js`): `VITE_API_URL`, penanganan 401/422/429/5xx/timeout, token store, redirect saat 401
 - [x] Router: semua rute publik & admin terdaftar, guard login, judul halaman, halaman 404
-- [ ] Jalankan `ProdukContohSeeder` untuk data contoh (belum dicek)
+- [x] `ProdukContohSeeder` sudah dijalankan (10 produk contoh, semua aktif; kategori: Celana, Jaket, Sepatu, Topi)
 
 ## Tahap 2: Sprint 1, Company Profile & Katalog (UC-01, UC-03, UC-04)
 
 - [x] Beranda (`HomeView.vue`): hero, Tentang Kami (dari `/profil`, ada teks cadangan), 4 produk terbaru, banner ajakan, tombol ke katalog
-- [~] Beranda: keunggulan, kategori, dan tombol WhatsApp langsung belum ada (desain hanya memuat tombol ke Kontak); cek lagi ke SRS KF-01/KF-02
+- [x] Beranda: blok Keunggulan (dari `/profil`, ada teks cadangan), Kategori (tautan ke `/katalog?kategori=...`), dan tombol "Hubungi via WhatsApp" (memakai `whatsapp_url`, disembunyikan bila nomor kosong). Ditambahkan sesuai SRS KF-01/KF-02 karena desain hanya memuat tombol ke Kontak
 - [x] Katalog (KF-03): grid produk, pagination, pesan "Produk belum tersedia"
 - [x] Cari berdasarkan nama (KF-04)
 - [x] Filter kategori & rentang harga (KF-05), filter tersimpan di URL
 - [x] Urut harga & terbaru (KF-06)
 - [x] Validasi harga min > maks
 - [x] Pesan "Produk tidak ditemukan" + tombol "Hapus Filter"
-- [ ] Target tampil < 3 detik (KNF-01), belum diukur
+- [x] Target tampil < 3 detik (KNF-01): respons API lokal ~0,7 detik (profil, 4 produk terbaru, katalog 12 produk, pencarian + filter); total JS 59 KB gzip. Permintaan pertama setelah server lokal menyala lambat (4-8 detik, pemanasan `php artisan serve`). Ukur ulang di server produksi (Tahap 5/6)
 
 ## Tahap 3: Sprint 2, Detail, WhatsApp, Shopee, Kontak (UC-02, UC-05, UC-06, UC-07)
 
@@ -130,6 +130,6 @@ Data & backup:
 
 ## Langkah Berikutnya
 
-1. Cek backend: `FRONTEND_URL` (CORS) dan `ProdukContohSeeder` sudah jalan
+1. Isi nomor WhatsApp toko (lewat Ubah Profil atau langsung di database) supaya tombol WhatsApp tampil
 2. Sprint 2: Detail Produk (`/produk/:id`) dan Kontak (`/kontak`)
 3. Sprint 3: Login admin, lalu Ringkasan, Daftar Produk, Form, Ubah Profil
