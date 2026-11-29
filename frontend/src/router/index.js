@@ -7,8 +7,8 @@ const Placeholder = () => import('../views/PlaceholderView.vue')
 const routes = [
   { path: '/', name: 'beranda', component: () => import('../views/HomeView.vue'), meta: { judul: 'Beranda' } },
   { path: '/katalog', name: 'katalog', component: () => import('../views/KatalogView.vue'), meta: { judul: 'Katalog' } },
-  { path: '/produk/:id(\\d+)', name: 'produk', component: Placeholder, meta: { judul: 'Detail Produk' } },
-  { path: '/kontak', name: 'kontak', component: Placeholder, meta: { judul: 'Kontak dan Lokasi' } },
+  { path: '/produk/:id(\\d+)', name: 'produk', component: () => import('../views/ProdukView.vue'), meta: { judul: 'Detail Produk' } },
+  { path: '/kontak', name: 'kontak', component: () => import('../views/KontakView.vue'), meta: { judul: 'Kontak dan Lokasi' } },
 
   { path: '/admin/login', name: 'admin-login', component: Placeholder, meta: { judul: 'Masuk Admin', admin: true, polos: true } },
   { path: '/admin', name: 'admin-ringkasan', component: Placeholder, meta: { judul: 'Ringkasan', admin: true, perluLogin: true } },

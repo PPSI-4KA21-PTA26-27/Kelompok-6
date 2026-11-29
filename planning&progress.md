@@ -2,7 +2,7 @@
 
 Proyek: `C:\Sistem Informasi\tanicasual`
 Stack: Vue 3, Vite, Tailwind, Vue Router, Axios (frontend) + Laravel/Sanctum (backend)
-Terakhir diperbarui: 20 November 2026 (dicek langsung dari isi folder `frontend/` dan `backend/`)
+Terakhir diperbarui: 26 November 2026 (dicek langsung dari isi folder `frontend/` dan `backend/`)
 
 Legenda: `[x]` selesai, `[ ]` belum dikerjakan, `[~]` sebagian / menunggu keputusan
 
@@ -15,7 +15,7 @@ Legenda: `[x]` selesai, `[ ]` belum dikerjakan, `[~]` sebagian / menunggu keputu
 | 0 | Pembacaan desain & penyesuaian rencana | Selesai |
 | 1 | Fondasi frontend | Selesai |
 | 2 | Sprint 1: Beranda & Katalog | Selesai (uji lintas browser/perangkat di Tahap 5) |
-| 3 | Sprint 2: Detail, WhatsApp, Shopee, Kontak | Belum (rute masih placeholder) |
+| 3 | Sprint 2: Detail, WhatsApp, Shopee, Kontak | Selesai kode (sisa uji di browser dan isi nomor WhatsApp) |
 | 4 | Sprint 3: Panel Admin | Belum (rute & guard login ada, halaman placeholder) |
 | 5 | Pengujian & perbaikan | Belum |
 | 6 | Deployment | Belum |
@@ -72,11 +72,13 @@ Legenda: `[x]` selesai, `[ ]` belum dikerjakan, `[~]` sebagian / menunggu keputu
 
 ## Tahap 3: Sprint 2, Detail, WhatsApp, Shopee, Kontak (UC-02, UC-05, UC-06, UC-07)
 
-- [ ] Detail produk (KF-07): breadcrumb, foto, nama, kategori, harga, chip ukuran, deskripsi
-- [ ] Produk nonaktif/terhapus: "Produk tidak tersedia" + tautan kembali
-- [ ] Tombol "Pesan via WhatsApp" (KF-08), pakai `whatsapp_url`, disembunyikan bila kosong
-- [ ] Tombol "Beli di Shopee" (KF-09), disembunyikan bila tautan kosong
-- [ ] Halaman Kontak & Lokasi (KF-10): alamat, Instagram, WhatsApp, Shopee; tautan kosong tidak ditampilkan
+- [x] Detail produk (KF-07): `ProdukView.vue` (breadcrumb, 1 foto, nama, kategori, harga, chip ukuran, deskripsi, tombol Kembali ke Katalog); judul tab memuat nama produk
+- [x] Produk nonaktif/terhapus: "Produk tidak tersedia" + tombol kembali ke katalog (dari 404 API); galat lain memakai `StateError` dengan Muat Ulang
+- [x] Tombol "Pesan via WhatsApp" (KF-08), pakai `whatsapp_url`, disembunyikan bila kosong
+- [x] Tombol "Beli di Shopee" (KF-09), disembunyikan bila tautan kosong. Bila keduanya kosong, tampil keterangan dengan tautan ke Kontak
+- [x] Halaman Kontak & Lokasi (KF-10): `KontakView.vue` (lokasi, nomor, WhatsApp, Instagram, Shopee); tautan kosong tidak ditampilkan
+- [x] Rute `/produk/:id` dan `/kontak` sudah memakai halaman asli (bukan placeholder)
+- [ ] Uji tampilan di browser (HP dan laptop) dan isi nomor WhatsApp, URL Instagram, dan URL Shopee toko agar tombolnya tampil
 
 ## Tahap 4: Sprint 3, Panel Admin (UC-09 s.d. UC-13, UC-15)
 
@@ -130,6 +132,6 @@ Data & backup:
 
 ## Langkah Berikutnya
 
-1. Isi nomor WhatsApp toko (lewat Ubah Profil atau langsung di database) supaya tombol WhatsApp tampil
-2. Sprint 2: Detail Produk (`/produk/:id`) dan Kontak (`/kontak`)
+1. Isi nomor WhatsApp toko, URL Instagram, dan URL Shopee (langsung di database `site_settings` sampai Ubah Profil jadi) supaya tombolnya tampil
+2. Uji Detail Produk dan Kontak di browser (HP dan laptop)
 3. Sprint 3: Login admin, lalu Ringkasan, Daftar Produk, Form, Ubah Profil
